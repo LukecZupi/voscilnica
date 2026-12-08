@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vesel božič – voščilnica</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;1,9..144,400;1,9..144,600&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#f4c868;--red:#b02e44;--paper:#fbf3e1;--ink:#2b2a26}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{font-family:Fraunces,Georgia,"Times New Roman",serif;color:var(--paper);background:radial-gradient(ellipse at 50% 110%,#1d4a5c,#0b1f2a 65%);overflow:hidden}
+main{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.6rem}
+#c{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+.scene{--w:min(86vw,420px,58vh);width:var(--w);aspect-ratio:3/4;font-size:calc(var(--w)/24);perspective:1800px;position:relative;z-index:1}
+.card{position:absolute;inset:0;transform-style:preserve-3d;transition:transform 1.3s cubic-bezier(.5,0,.2,1)}
+.cover{position:absolute;inset:0;z-index:2;cursor:pointer;transform-origin:left center;transform-style:preserve-3d;transition:transform 1.3s cubic-bezier(.5,0,.2,1),opacity .4s}
+.card.open .cover{transform:rotateY(-178deg)}
+@media(min-width:820px){.card.open{transform:translateX(50%)}}
+@media(max-width:819px){.card.open .cover{opacity:0;pointer-events:none;transition:transform 1.3s cubic-bezier(.5,0,.2,1),opacity .5s .8s}}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:.4em 1em 1em .4em;box-shadow:0 2em 3em -1.2em #000c}
+.face::before{content:"";position:absolute;inset:.7em;border:1px solid var(--gold);border-radius:.3em;opacity:.7;pointer-events:none}
+.front{background:linear-gradient(155deg,#b8344a,#7d1c2e);overflow:hidden}
+.front h1{position:absolute;top:1.2em;left:0;right:0;text-align:center;font-style:italic;font-weight:600;font-size:2.7em;line-height:1.05;color:var(--paper);text-shadow:0 .05em .2em #0006}
+.front svg{position:absolute;left:0;bottom:0;width:100%;height:84%;overflow:visible}
+.o,.star{transform-box:fill-box;transform-origin:center}
+.o{animation:tw 2.6s ease-in-out infinite;animation-delay:var(--d,0s)}
+.star{animation:pl 3s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:.6;transform:scale(.9)}50%{opacity:1;transform:scale(1.25);filter:drop-shadow(0 0 5px #ffe9a8)}}
+@keyframes pl{50%{transform:scale(1.15) rotate(8deg)}}
+.back{transform:rotateY(180deg);background:linear-gradient(200deg,#fbf3e1,#efe0bd);color:var(--red);display:grid;place-items:center;text-align:center;padding:2.4em;border-radius:1em .4em .4em 1em}
+.back b{display:block;font-size:3.4em;color:#c9962f;line-height:1;animation:pl 3s ease-in-out infinite}
+.back p{font-style:italic;font-size:1.25em;line-height:1.4;margin-top:.6em}
+.inside{transform:translateZ(-1px);background:radial-gradient(circle at 20% 0,#fffaf0,var(--paper));color:var(--ink);padding:2.2em 2em 1.6em;display:flex;flex-direction:column;justify-content:center;gap:1em;text-align:center}
+.inside h2{font-style:italic;font-weight:500;font-size:1.5em}
+.inside p{font-size:1.02em;line-height:1.55;text-wrap:pretty}
+.inside .big{font-size:1.65em;font-style:italic;font-weight:600;color:var(--red);line-height:1.15}
+.inside .hint{font-size:.65em;opacity:.6}
+.ed{display:inline-block;min-width:3em;border-bottom:1px dashed #b88a2a;padding:0 .25em;outline:none;cursor:text;transition:background .2s}
+.ed:hover,.ed:focus{background:#f4c86833}
+.ed:empty::before{content:attr(data-ph);opacity:.45}
+.btn{font:inherit;font-size:1rem;color:var(--paper);background:#ffffff14;border:1px solid var(--gold);border-radius:99px;padding:.65em 1.6em;cursor:pointer;position:relative;z-index:1;transition:background .2s}
+.btn:hover{background:#f4c86833}
+.btn:focus-visible,.ed:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01s!important}}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<main>
+  <div class="scene">
+    <div class="card" id="card">
+      <div class="face inside">
+        <h2>Draga <span class="ed" contenteditable="true" spellcheck="false" data-ph="ime">Larci</span>,</h2>
+        <p>Naj te božični večer ogreje z mirom, toplino in smehom ljudi, ki so ti blizu. V novem letu ti želim obilo zdravja, majhnih veselj in lučk, ki ti svetijo na poti.</p>
+        <div class="big">Vesel božič<br>in srečno 2027!</div>
+        <p>S toplimi željami,<br><span class="ed" contenteditable="true" spellcheck="false" data-ph="tvoje ime">Luka</span></p>
+        <div class="hint">Klikni podčrtani besedi in ju zamenjaj.</div>
+      </div>
+      <div class="cover" id="cover">
+        <div class="face front">
+          <h1>Vesel božič</h1>
+          <svg viewBox="0 0 300 400" role="img" aria-label="Okrašena božična jelka z zvezdo">
+            <defs><radialGradient id="h"><stop offset="0" stop-color="#ffe9a8" stop-opacity=".9"/><stop offset="1" stop-color="#ffe9a8" stop-opacity="0"/></radialGradient></defs>
+            <circle class="star" cx="150" cy="62" r="58" fill="url(#h)"/>
+            <rect x="138" y="308" width="24" height="44" fill="#6b4226"/>
+            <path d="M150 158 L244 312 H56Z" fill="#17583c"/>
+            <path d="M150 108 L218 226 H82Z" fill="#1d6b48"/>
+            <path d="M150 70 L196 148 H104Z" fill="#238056"/>
+            <g fill="none" stroke="#f4c868" stroke-width="2.4" stroke-linecap="round" stroke-dasharray=".1 7">
+              <path d="M116 134 Q150 152 184 134"/><path d="M98 210 Q150 236 202 210"/><path d="M72 292 Q150 322 228 292"/>
+            </g>
+            <circle class="o" cx="140" cy="126" r="5" fill="#f4c868"/>
+            <circle class="o" cx="166" cy="112" r="4.5" fill="#e24a5e" style="--d:.6s"/>
+            <circle class="o" cx="118" cy="196" r="5.5" fill="#e24a5e" style="--d:1.1s"/>
+            <circle class="o" cx="152" cy="178" r="5" fill="#fff4d6" style="--d:.3s"/>
+            <circle class="o" cx="184" cy="200" r="5.5" fill="#f4c868" style="--d:1.7s"/>
+            <circle class="o" cx="96" cy="282" r="6" fill="#f4c868" style="--d:.9s"/>
+            <circle class="o" cx="136" cy="262" r="5.5" fill="#e24a5e" style="--d:.2s"/>
+            <circle class="o" cx="176" cy="284" r="6" fill="#fff4d6" style="--d:1.4s"/>
+            <circle class="o" cx="208" cy="262" r="5.5" fill="#e24a5e" style="--d:.7s"/>
+            <circle class="o" cx="150" cy="236" r="5" fill="#f4c868" style="--d:.5s"/>
+            <circle class="o" cx="122" cy="300" r="5" fill="#fff4d6" style="--d:1.9s"/>
+            <g transform="translate(150 62) scale(1.35) translate(-150 -62)"><polygon class="star" points="150,46 153.8,56.7 165.2,57.1 156.2,64 159.4,74.9 150,68.5 140.6,74.9 143.8,64 134.8,57.1 146.2,56.7" fill="#ffd76a"/></g>
+            <path d="M-40 352 Q60 322 150 346 T340 340 V420 H-40Z" fill="#e9e1cf"/>
+            <path d="M-40 380 Q90 356 200 376 T340 368 V420 H-40Z" fill="#fbf6ea"/>
+          </svg>
+        </div>
+        <div class="face back"><div><b>✦</b><p>Naj svetloba majhnih lučk osvetli tudi najdaljše noči.</p></div></div>
+      </div>
+    </div>
+  </div>
+  <button class="btn" id="t" aria-expanded="false" aria-controls="card">Odpri voščilnico</button>
+</main>
+<script>
+const card=document.getElementById('card'),btn=document.getElementById('t');
+function toggle(){const o=card.classList.toggle('open');btn.textContent=o?'Zapri voščilnico':'Odpri voščilnico';btn.setAttribute('aria-expanded',o)}
+document.getElementById('cover').addEventListener('click',toggle);
+btn.addEventListener('click',toggle);
+document.querySelectorAll('.ed').forEach(e=>e.addEventListener('keydown',k=>{if(k.key==='Enter'){k.preventDefault();e.blur()}}));
+
+const cv=document.getElementById('c'),g=cv.getContext('2d'),rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let W,H,D=1,mx=-999,my=-999,sp=[],fl=[];
+function size(){D=Math.min(devicePixelRatio||1,2);W=cv.width=innerWidth*D;H=cv.height=innerHeight*D}
+addEventListener('resize',size);size();
+for(let i=0;i<(rm?40:120);i++)fl.push({x:Math.random()*W,y:Math.random()*H,r:(Math.random()*2.2+.8)*D,v:Math.random()*.6+.3,p:Math.random()*6.28,s:Math.random()*.02+.005});
+addEventListener('pointermove',e=>{mx=e.clientX*D;my=e.clientY*D});
+addEventListener('pointerdown',e=>{if(!e.target.closest('.ed,button'))burst(e.clientX*D,e.clientY*D,24)});
+function burst(x,y,n){for(let i=0;i<n;i++){const a=Math.random()*6.28,s=(Math.random()*3+1)*D;sp.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-D,l:1})}}
+function tick(){
+  g.clearRect(0,0,W,H);g.fillStyle='rgba(255,255,255,.85)';
+  for(const f of fl){
+    if(!rm){f.p+=f.s;f.y+=f.v*D;f.x+=Math.sin(f.p)*.6*D;
+      const dx=f.x-mx,dy=f.y-my,d=Math.hypot(dx,dy)||1;
+      if(d<90*D){f.x+=dx/d*2.5*D;f.y+=dy/d*1.2*D}
+      if(f.y>H+6){f.y=-6;f.x=Math.random()*W}
+      if(f.x>W+6)f.x=-6;if(f.x<-6)f.x=W+6}
+    g.beginPath();g.arc(f.x,f.y,f.r,0,6.283);g.fill()}
+  for(let i=sp.length-1;i>=0;i--){
+    const s=sp[i];s.x+=s.vx;s.y+=s.vy;s.vy+=.06*D;s.l-=.016;
+    if(s.l<=0){sp.splice(i,1);continue}
+    g.fillStyle='rgba(255,215,120,'+s.l+')';g.beginPath();g.arc(s.x,s.y,2.4*D*s.l+.5,0,6.283);g.fill()}
+  requestAnimationFrame(tick)}
+tick();
+</script>
+</body>
+</html>
